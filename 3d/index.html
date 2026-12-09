@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>3D · перший поверх · як є і як буде</title>
+<style>
+@font-face{font-family:"Fixel Text";src:url(../fonts/FixelText-Medium.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Fixel Text";src:url(../fonts/FixelText-SemiBold.woff2) format("woff2");font-weight:600}
+:root{--g:#90C93F;--k:#141414;--gr:#3A3A3A;--w:#fff;--panel:rgba(20,20,20,.88)}
+html,body{margin:0;height:100%;overflow:hidden;background:#EDEDEA;font:500 14px/1.3 "Fixel Text",system-ui,sans-serif;color:var(--w)}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.p{position:fixed;background:var(--panel);border-radius:10px;padding:6px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.top{left:12px;top:12px;right:12px;justify-content:space-between;background:none;padding:0;pointer-events:none}
+.top>*{pointer-events:auto}
+.title{background:var(--panel);border-radius:10px;padding:10px 14px}
+.title a{color:var(--w);text-decoration:none;font-weight:600}
+.title span{display:block;font-size:12px;color:#BDBDBD;margin-top:2px}
+.seg{background:var(--panel);border-radius:10px;padding:4px;display:flex;gap:4px}
+button{font:inherit;color:var(--w);background:transparent;border:0;border-radius:7px;padding:10px 12px;min-height:40px;cursor:pointer;white-space:nowrap}
+button:hover{background:#2c2c2c}
+button[aria-pressed=true]{background:var(--g);color:var(--k);font-weight:600}
+.bar{left:50%;transform:translateX(-50%);bottom:12px;max-width:calc(100% - 24px);justify-content:center}
+.rooms{overflow-x:auto;flex-wrap:nowrap;max-width:100%}
+label{display:flex;gap:8px;align-items:center;padding:0 8px;color:#D0D0D0;font-size:13px}
+input[type=range]{accent-color:var(--g);width:120px}
+.badge{position:fixed;left:12px;bottom:76px;background:var(--k);color:var(--g);font:600 11px/1 "Fixel Text";letter-spacing:.05em;text-transform:uppercase;padding:7px 9px;border-radius:4px}
+.legend{position:fixed;right:12px;bottom:76px;max-width:300px;background:var(--panel);border-radius:8px;padding:8px 10px;font-size:12px;color:#D8D8D8;line-height:1.45}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+@media (max-width:640px){.legend{left:12px;right:12px;bottom:120px;max-width:none}.badge{bottom:170px}}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#EDEDEA;color:var(--gr);font-size:15px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media (max-width:640px){.title span{display:none}.bar{bottom:8px}.badge{bottom:120px}input[type=range]{width:80px}button{padding:8px 9px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="3D-модель першого поверху"></canvas>
+<div class="p top">
+  <div class="title"><a href="../#3d">← На сайт</a><span>Модель за обмірами 09.12 · обладнання ще не розставлено</span></div>
+  <div class="seg" role="group" aria-label="Стан">
+    <button data-v="asis" aria-pressed="false">Як є</button>
+    <button data-v="new" aria-pressed="true">Як буде</button>
+  </div>
+</div>
+<div class="p bar">
+  <div class="p rooms" style="position:static;background:none;padding:0" id="rooms" role="group" aria-label="Зали"></div>
+  <label for="cut">Висота стін <input id="cut" type="range" min="0.6" max="3.1" step="0.05" value="2.0"></label>
+</div>
+<div class="badge">Орієнтир, не план</div>
+<div class="legend" id="lg"></div>
+<div id="load">Завантажую 3D…</div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const cv=document.getElementById('c');
+const r=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;r.localClippingEnabled=true;
+const sc=new THREE.Scene();sc.background=new THREE.Color('#EDEDEA');
+const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+sc.add(new THREE.HemisphereLight(0xffffff,0x666666,0.6));
+const sun=new THREE.DirectionalLight(0xffffff,0.8);sun.position.set(5,12,4);sc.add(sun);
+const cam=new THREE.PerspectiveCamera(50,1,0.05,200);
+const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.screenSpacePanning=true;
+ctl.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};
+const clip=new THREE.Plane(new THREE.Vector3(0,-1,0),2.0);
+// мм плану → метри сцени: (x, висота, y)
+const P=(x,y,h=0)=>new THREE.Vector3(x/1000,h,y/1000);
+const ROOMS=[
+ {n:'Увесь поверх'},
+ {n:'Тамбур',c:[2200,5060],t:[2200,3000]},
+ {n:'№1',c:[3600,3500],t:[1000,600]},
+ {n:'№2',c:[8800,3300],t:[6600,1000]},
+ {n:'№3',c:[8900,8000],t:[6500,4500]},
+ {n:'№4',c:[4000,-1200],t:[500,-3500]},
+ {n:'№5',c:[-1000,2300],t:[-3000,-4500]},
+ {n:'№6',c:[-1200,8000],t:[-7500,3500]},
+ {n:'№7',c:[-5000,2300],t:[-7000,-3600]}
+];
+const bx=document.getElementById('rooms');let cur=0;
+ROOMS.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o.n;b.setAttribute('aria-pressed',i==0);b.onclick=()=>go(i);bx.appendChild(b)});
+const cut=document.getElementById('cut');
+function setCut(v){clip.constant=+v;cut.value=v}
+cut.oninput=e=>clip.constant=+e.target.value;
+function go(i){cur=i;[...bx.children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
+ const o=ROOMS[i];
+ if(!o.c){cam.position.set(3,16,14);ctl.target.set(0.7,0,1.5);setCut(2.0);cam.fov=45}
+ else{cam.position.copy(P(o.c[0],o.c[1],1.6));ctl.target.copy(P(o.t[0],o.t[1],1.3));setCut(3.1);cam.fov=70}
+ cam.updateProjectionMatrix();ctl.update()}
+const ld=new GLTFLoader();const dr=new DRACOLoader();dr.setDecoderPath('./lib/jsm/libs/draco/gltf/');ld.setDRACOLoader(dr);
+const M={};let shown=null;
+function prep(g){g.traverse(m=>{if(m.isMesh){const a=Array.isArray(m.material)?m.material:[m.material];a.forEach(x=>{x.clippingPlanes=[clip];x.side=THREE.DoubleSide;if(x.name==='demolish_green'){x.opacity=.4;x.depthWrite=false}if(x.name==='glass'){x.depthWrite=false}})}});return g}
+async function load(k){if(!M[k]){const g=await ld.loadAsync(k+'.glb');M[k]=prep(g.scene)}return M[k]}
+const LG={asis:'<i style="background:#90C93F"></i>Зелене напівпрозоре — стіни під демонтаж<br><i style="background:#B050E0"></i>Фіолетове — світильники, які міняємо',new:'<i style="background:#90C93F"></i>Зелене напівпрозоре — стіни під демонтаж<br><i style="background:#141414"></i>Чорні треки — нове світло (пропозиція)<br>Стіни білі, стелі лишаються'};
+async function show(k){document.getElementById('lg').innerHTML=LG[k];document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ const g=await load(k);if(shown)sc.remove(shown);sc.add(g);shown=g;document.getElementById('load').hidden=true}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+function size(){const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();go(0);
+show('new').then(()=>load('asis')).catch(e=>{document.getElementById('load').textContent='Не вдалося завантажити 3D. Оновіть сторінку.';console.error(e)});
+r.setAnimationLoop(()=>{ctl.update();r.render(sc,cam)});
+</script>
+</body>
+</html>
