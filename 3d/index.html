@@ -42,6 +42,7 @@ input[type=range]{accent-color:var(--g);width:120px}
   <div class="seg" role="group" aria-label="Стан">
     <button data-v="asis" aria-pressed="false">Як є</button>
     <button data-v="new" aria-pressed="true">Як буде</button>
+    <button data-v="codex" aria-pressed="false">Codex</button>
   </div>
 </div>
 <div class="p bar">
@@ -96,7 +97,7 @@ const ld=new GLTFLoader();const dr=new DRACOLoader();dr.setDecoderPath('./lib/js
 const M={};let shown=null;
 function prep(g){g.traverse(m=>{if(m.isMesh){const a=Array.isArray(m.material)?m.material:[m.material];a.forEach(x=>{x.clippingPlanes=[clip];x.side=THREE.DoubleSide;if(x.name==='demolish_green'){x.opacity=.4;x.depthWrite=false}if(x.name==='glass'){x.depthWrite=false}})}});return g}
 async function load(k){if(!M[k]){const g=await ld.loadAsync(k+'.glb');M[k]=prep(g.scene)}return M[k]}
-const LG={asis:'<i style="background:#90C93F"></i>Зелене напівпрозоре — стіни під демонтаж<br><i style="background:#B050E0"></i>Фіолетове — світильники, які міняємо',new:'<i style="background:#90C93F"></i>Зелене напівпрозоре — стіни під демонтаж<br><i style="background:#141414"></i>Чорні треки — нове світло (пропозиція)<br>Стіни білі, стелі лишаються'};
+const LG={asis:'<i style="background:#90C93F"></i>Зелене напівпрозоре — стіни під демонтаж<br><i style="background:#B050E0"></i>Фіолетове — світильники, які міняємо',codex:'Модель Codex · простір без меблів<br><i style="background:#F2CC4A"></i>Прорізи — робоча позиція, не затверджено замовником',new:'<i style="background:#90C93F"></i>Зелене напівпрозоре — стіни під демонтаж<br><i style="background:#141414"></i>Чорні треки — нове світло (пропозиція)<br>Стіни білі, стелі лишаються'};
 async function show(k){document.getElementById('lg').innerHTML=LG[k];document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
  const g=await load(k);if(shown)sc.remove(shown);sc.add(g);shown=g;document.getElementById('load').hidden=true}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
