@@ -190,3 +190,4 @@ h2 .dot{display:inline-block;width:.62em;height:.62em;border-radius:6px;margin-r
 .cost th{font-weight:600}
 .cost td:last-child,.cost th:last-child{text-align:right;white-space:nowrap}
 .cost tr.sum td{font-weight:600;border-bottom:2px solid #141414}
+.costsum{font-size:18px;margin:12px 0 4px;padding:12px 14px;background:#F6F3EA;border-left:4px solid #F2CC4A}
