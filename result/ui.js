@@ -1,4 +1,4 @@
-const galleries={"hero": [["media/06.webp", "Одяг", "images/06.png"], ["media/05.webp", "Взуття", "images/05.png"], ["media/01.webp", "Каса і вхід", "images/01.png"], ["media/07.webp", "Примірочні", "images/07.png"], ["media/08.webp", "Полиці для взуття", "images/08.png"]], "model": [["media/ya_00.jpg", "Весь поверх", "media/ya_00.jpg"], ["media/ya_02.jpg", "№1 · Каса", "media/ya_02.jpg"], ["media/ya_03.jpg", "№1 · Вхід", "media/ya_03.jpg"], ["media/ya_04.jpg", "№1 · Викладка", "media/ya_04.jpg"], ["media/ya_05.jpg", "№1 · Прохід до взуття", "media/ya_05.jpg"], ["media/ya_06.jpg", "№2 · Рюкзаки", "media/ya_06.jpg"], ["media/ya_07.jpg", "№3 · Кемпінг", "media/ya_07.jpg"], ["media/ya_08.jpg", "№4 · Скелі й гори", "media/ya_08.jpg"], ["media/ya_09.jpg", "№5 · Взуття", "media/ya_09.jpg"], ["media/ya_10.jpg", "№5 · Дзеркало", "media/ya_10.jpg"], ["media/ya_11.jpg", "№6 · Одяг", "media/ya_11.jpg"], ["media/ya_12.jpg", "№6 · До входу", "media/ya_12.jpg"], ["media/ya_13.jpg", "№7 · Примірочні", "media/ya_13.jpg"]], "sign": [["media/A.webp", "Чорний на зеленому", "images/A.png"], ["media/B.webp", "Зелений на графітовому", "images/B.png"]]};
+const galleries={"hero": [["media/v4/06.webp", "Одяг", "images/v4/06.png"], ["media/v4/04.webp", "Взуття", "images/v4/04.png"], ["media/v4/02.webp", "Каса і вхід", "images/v4/02.png"], ["media/v4/12.webp", "Скелі й гори", "images/v4/12.png"], ["media/v4/08.webp", "Примірочні", "images/v4/08.png"]], "model": [["media/v4/00.webp", "Весь поверх", "images/v4/00.png", "media/ya_00.jpg", "00", 0, "Сім залів і тамбур. Точне розташування обладнання показано на Р-01.", 1, "Розстановка Яни від 15.12 збережена. Спірні проходи, колони й виступи позначено на П-01–03."], ["media/v4/02.webp", "№1 · Каса", "images/v4/02.png", "media/ya_02.jpg", "02", 1, "Г-подібна каса, два стелажі JYSK зі спортхарчуванням і грілками.", 2, "Два JYSK займають близько 357 мм проходу. У моделі залишається 1 017 мм без черги. Межі прорізу №1–5 і габарити каси слід уточнити."], ["media/v4/03.webp", "№1 · Вхід", "images/v4/03.png", "media/ya_03.jpg", "03", 1, "Перший погляд на касу з боку входу. Розміри проходів ще потребують перевірки.", 2, "Два JYSK займають близько 357 мм проходу. У моделі залишається 1 017 мм без черги. Межі прорізу №1–5 і габарити каси слід уточнити."], ["media/v4/09.webp", "№1 · Викладка", "images/v4/09.png", "media/ya_09.jpg", "09", 1, "Поясні сумки, аптечки, гермопакети й сублімовані страви. На суміжній стіні — сезонна добірка.", 2, "Два JYSK займають близько 357 мм проходу. У моделі залишається 1 017 мм без черги. Межі прорізу №1–5 і габарити каси слід уточнити."], ["media/v4/13.webp", "№1 · Прохід до взуття", "images/v4/13.png", "media/ya_13.jpg", "13", 1, "Каса й два стелажі JYSK біля проходу. Межі прорізу між №1 та №5 потребують уточнення.", 2, "Два JYSK займають близько 357 мм проходу. У моделі залишається 1 017 мм без черги. Межі прорізу №1–5 і габарити каси слід уточнити."], ["media/v4/10.webp", "№2 · Рюкзаки", "images/v4/10.png", "media/ya_10.jpg", "10", 2, "Похідні й міські рюкзаки, бігові жилети та аксесуари. У центрі є місце для примірки з обтяженням.", 3, "Панель 870 мм перетинає колону на 556 мм уздовж стіни. Між колонами до №3 за обміром 2 000 мм, у моделі 1 964 мм."], ["media/v4/11.webp", "№3 · Кемпінг", "images/v4/11.png", "media/ya_11.jpg", "11", 3, "Посуд, спальники й килимки. У центрі можна розгорнути килимок і приміряти спальник.", 3, "Біля вітрини обидва ряди панелей перетинають колони на 550 мм. Потрібно перевірити, як обійти виступи."], ["media/v4/12.webp", "№4 · Скелі й гори", "images/v4/12.png", "media/ya_12.jpg", "12", 4, "Від входу ліворуч — палиці, системи й мотузки. На уступах — магнезниці, карабіни, блоки та відтяжки. Каски біля дзеркала.", 3, "Вхід із №1 за АР-07 має 850 × 2 176 мм. У 3D під перемичкою близько 726 × 2 100 мм. Перевірити стики панелей. Праву стіну й сходи залишити вільними."], ["media/v4/04.webp", "№5 · Взуття", "images/v4/04.png", "media/ya_04.jpg", "04", 5, "Г-подібний стенд, шкарпетки й місце для примірки взуття.", 2, "Панель 5D завширшки 800 мм перетинає колону. Місце 5E залежить від рішення щодо отвору до №1. Фронтальна панель 945 мм є окремою деталлю."], ["media/v4/05.webp", "№5 · Дзеркало", "images/v4/05.png", "media/ya_05.jpg", "05", 5, "Зона аксесуарів біля дзеркала. Місця стендів Buff, Cairn та Julbo потрібно звірити під час перенесення.", 2, "Панель 5D завширшки 800 мм перетинає колону. Місце 5E залежить від рішення щодо отвору до №1. Фронтальна панель 945 мм є окремою деталлю."], ["media/v4/06.webp", "№6 · Одяг", "images/v4/06.png", "media/ya_06.jpg", "06", 6, "Капсули одягу, манекени й полиця біля вітрини. Долю виступу ще не вирішено.", 2, "Чотирьом штангам бракує 480 мм. Проходи біля виступу в моделі мають близько 628 і 672 мм до викладки одягу. Демонтаж і кількість стійок не погоджено."], ["media/v4/07.webp", "№6 · До входу", "images/v4/07.png", "media/ya_07.jpg", "07", 6, "Вид уздовж стійок. Порівняння трьох і чотирьох коротких стійок дивіться на П-02.", 2, "Чотирьом штангам бракує 480 мм. Проходи біля виступу в моделі мають близько 628 і 672 мм до викладки одягу. Демонтаж і кількість стійок не погоджено."], ["media/v4/08.webp", "№7 · Примірочні", "images/v4/08.png", "media/ya_08.jpg", "08", 7, "Дві кабіни й місце для відпочинку на подіумі. Поруч — термобілизна, книги й мерч.", 2, "З боку №5 на АР-08 є 1 424 мм, із №7 на АР-10 — 1 420 мм. Лише в 3D модуль 7D заходить у прохід на 757 із 1 298 мм і залишає 541 мм."]], "sign": [["media/A.webp", "Чорний на зеленому", "images/A.png"], ["media/B.webp", "Зелений на графітовому", "images/B.png"]]};
 'use strict';
 const first=(s,root=document)=>root.querySelector(s), nodes=(s,root=document)=>Array.from(root.querySelectorAll(s));
 const menu=first('.menubtn'), links=first('#quick');
@@ -14,7 +14,7 @@ document.addEventListener('focusin',e=>{if(!e.target.closest('.topbar'))toggleMe
 const light=first('#zoom'), big=first('.lightimg img'), label=first('.lighttop span'), original=first('.lightfoot a');
 let current=null;
 function updateLight(img,src,title,many){
- big.src=img.src;big.alt=img.alt;label.textContent=title;original.href=src;
+ big.src=src;big.alt=img.alt;label.textContent=title;original.href=src;
  first('.lightimg').classList.toggle('onpaper',src.endsWith('.svg'));
  first('.lightfoot .arrows').hidden=!many;
 }
@@ -29,32 +29,49 @@ function touches(node,fn){
 for(const block of nodes('[data-gallery]')){
  const key=block.dataset.gallery, items=galleries[key], img=first('.picture img',block),
  count=first('.count b',block),caption=first('.caption',block),source=first('.fullsize',block), buttons=nodes('[data-choose]',block);
- let index=0;
- function show(n,focus=false){
-  index=(n+items.length)%items.length;
-  const [url,title,full]=items[index];
-  img.src=url;img.alt=title+(key==='model'?' · модель 17.12':' · фотоконцепт v3');
+ let index=0,raw=false,activeSource='';
+ const modes=nodes('[data-mode]',block);
+ const query=new URLSearchParams(location.search);
+ const startShot=key==='model'?items.findIndex(a=>query.has('shot')?a[4]===query.get('shot'):String(a[5])===query.get('room')):0;
+ if(key==='model')raw=query.get('mode')==='3d';
+ for(const mode of modes)mode.onclick=()=>{raw=mode.dataset.mode==='3d';show(index)};
+ function show(num,focus=false){
+  index=(num+items.length)%items.length;
+  const [url,title,full,ref,n,room,info,sheet,flag]=items[index], model=key==='model';
+  activeSource=model&&raw?ref:full;
+  img.src=model&&raw?ref:url;
+  img.alt=title+(model?' · '+(raw?'3D від 17.12':'фотоконцепт v4')+' · кадр '+n:key==='hero'?' · фотоконцепт v4':' · макет навігації');
+  if(model){
+   modes.forEach(m=>m.setAttribute('aria-pressed',String((m.dataset.mode==='3d')===raw)));
+   block.dataset.shot=n;
+   first('.stock',block).textContent=info;
+   first('.alertline',block).textContent=flag;
+   first('.where',block).href='#p0'+sheet;
+   first('.where',block).textContent=room?'П-0'+sheet+' ↗':'П-01–03 ↗';
+   first('.refcode',block).textContent='Кадр '+n;
+   first('.fullsize span',block).textContent=raw?'Оригінал JPG':'Оригінал PNG';
+  }
   if(count)count.textContent=String(index+1).padStart(2,'0');
-  caption.textContent=title+(key==='sign'?(index?' · макет v1':' · палітра 06.12'):key==='hero'?'  /  Концепт v3':'');
-  if(source)source.href=full;
+  caption.textContent=title+(key==='sign'?(index?' · макет v1':' · палітра 06.12'):key==='hero'?'  /  Концепт v4':'');
+  if(source)source.href=activeSource;
   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
   if(key==='model'&&focus){
    const btn=buttons[index],box=btn.parentElement;
    if(box.scrollWidth>box.clientWidth)box.scrollLeft+=btn.getBoundingClientRect().left-box.getBoundingClientRect().left-(box.clientWidth-btn.offsetWidth)/2;
   }
-  if(light.open&&current===move)updateLight(img,full,img.alt,true);
+  if(light.open&&current===move)updateLight(img,activeSource,img.alt,true);
  }
  function move(dir){show(index+dir,true)}
  for(const b of buttons)b.onclick=()=>show(+b.dataset.choose);
  for(const b of nodes('[data-move]',block))b.onclick=()=>move(+b.dataset.move);
  block.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}});
  const picture=first('.picture',block);
- picture.onclick=()=>{current=move;updateLight(img,items[index][2],img.alt,true);light.showModal()};
+ picture.onclick=()=>{current=move;updateLight(img,activeSource,img.alt,true);light.showModal()};
  touches(picture,move);
- show(0);
+ show(key==="model"?(startShot<0?1:startShot):0,true);
 }
 for(const b of nodes('[data-expand]')){
- if(!b.closest('[data-gallery]'))b.onclick=()=>{const img=first('img',b);current=null;updateLight(img,img.src,img.alt,false);light.showModal()};
+ if(!b.closest('[data-gallery]'))b.onclick=()=>{const img=first('img',b);current=null;updateLight(img,img.dataset.original||img.src,img.alt,false);light.showModal()};
 }
 for(const b of nodes('[data-move]',light))b.onclick=()=>current?.(+b.dataset.move);
 touches(first('.lightimg'),d=>current?.(d));
@@ -80,7 +97,7 @@ if(/^https?:$/.test(location.protocol)){
  for(const button of nodes('.share')){
   button.hidden=false;button.title='Скопіювати посилання на розділ';
   button.onclick=async()=>{
-   const url=new URL(location.href);url.hash=button.dataset.link;url.search='';
+   const url=new URL(location.href);url.hash=button.dataset.link;url.search='';if(button.dataset.link==='model'){const walk=first('.walk');url.searchParams.set('shot',walk.dataset.shot);if(first('[data-mode="3d"]',walk).getAttribute('aria-pressed')==='true')url.searchParams.set('mode','3d');}
    try{await navigator.clipboard.writeText(url.href);const toast=first('#toast');toast.textContent='Посилання на розділ скопійовано';toast.hidden=false;clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,2200)}
    catch{window.prompt('Посилання на розділ',url.href)}
   };
@@ -88,7 +105,7 @@ if(/^https?:$/.test(location.protocol)){
 }
 
 const initialTarget=location.hash;
-if(/^#(?:sections|brand|survey|space|model|workshop|signs|repair|decisions|files)$/.test(initialTarget)){
+if(/^#(?:sections|brand|survey|space|model|workshop|signs|repair|decisions|files|p01|p02|p03)$/.test(initialTarget)){
  let interrupted=false;
  const interrupt=()=>{interrupted=true};
  for(const e of ['wheel','keydown','touchstart','pointerdown'])window.addEventListener(e,interrupt,{once:true,passive:true});
