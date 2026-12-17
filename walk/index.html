@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3D-прогулянка магазином · X-ZONE</title>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="description" content="Пройдіть сім залів магазину спорядження на Антоновича, 122. Оберіть автотур або досліджуйте простір самостійно.">
+<meta property="og:title" content="3D-прогулянка магазином · Антоновича, 122">
+<meta property="og:description" content="Сім залів, автотур та самостійний огляд.">
+<meta property="og:image" content="https://hanno4ka777.github.io/kailas/walk/cover.webp">
+<link rel="preload" href="./cover.webp" as="image" fetchpriority="high">
+<style>
+@font-face{font-family:Fix;src:url(../fonts/FixelText-Medium.woff2)}
+:root{--olive:#b5ea6a;--ink:#17211b;--trans:#14201ded;--edge:clamp(12px,2.45vw,44px)}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{font-family:Fix,Arial,sans-serif;margin:0;background:#ddd8ce;color:white;overflow:hidden;user-select:none}
+button{border:0;color:inherit;cursor:pointer;font:inherit;padding:0;display:flex;justify-content:center;align-items:center;background:transparent;gap:9px}
+button:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+[hidden]{display:none!important}
+#world,#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}#view{outline:none}
+.top{position:fixed;top:max(var(--edge),env(safe-area-inset-top));left:var(--edge);right:var(--edge);display:flex;align-items:start;justify-content:space-between;pointer-events:none}
+.top>*,.bottom>*{pointer-events:auto}.card{background:var(--trans);border-radius:19px;box-shadow:0 4px 22px #1018111c;backdrop-filter:blur(14px);border:1px solid #fff2}
+#jump{padding:12px 16px;gap:14px;text-align:left}
+#num{background:var(--olive);color:#17211b;border-radius:12px;min-width:45px;height:45px;display:grid;place-items:center;font-size:22px}
+small{font-size:10px;letter-spacing:1.85px;text-transform:uppercase;color:#c1cdc5}
+#jump strong{display:block;font-size:19px;font-weight:500;margin-top:1px;line-height:1.28}
+svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
+#mapbtn{padding:9px;display:block}#map{display:block;width:clamp(136px,12.6vw,212px);aspect-ratio:1.24;height:auto}#mapbtn small{font-size:10px;color:#ecf6e5;letter-spacing:1px;padding-bottom:3px;display:block}
+.bottom{position:fixed;bottom:max(var(--edge),env(safe-area-inset-bottom));left:var(--edge);right:var(--edge);display:flex;align-items:end;justify-content:space-between;pointer-events:none}
+#stick{position:relative;width:112px;height:112px;border-radius:50%;background:#17201bcf;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;padding:6px;touch-action:none;cursor:move;flex-shrink:0}
+#stick button{pointer-events:none}#stick b{width:38px;height:38px;border-radius:50%;display:block;background:var(--olive);border:2px solid #17201b;grid-area:2/2;justify-self:center;align-self:center;z-index:1;pointer-events:none}
+#stick svg{width:17px;height:17px}
+#stick button:nth-child(1){grid-area:1/2}
+#stick button:nth-child(2){grid-area:2/1;transform:rotate(-90deg)}
+#stick button:nth-child(3){grid-area:3/2;transform:rotate(180deg)}
+#stick button:nth-child(4){grid-area:2/3;transform:rotate(90deg)}
+#keyhelp{display:flex;align-items:center;gap:11px;padding:14px 17px;font-size:13.5px;line-height:1.4}
+#keyhelp svg{color:var(--olive)}.vline{height:16px;background:#fff4;width:1px;margin:0 2px}
+#reference{padding:7px 16px 7px 7px;font-size:14px;gap:12px}
+#reference img{width:68px;height:45px;border-radius:12px;object-fit:cover}
+#reference svg{width:17px}
+.center-note{position:fixed;top:max(var(--edge),env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#f6f6eced;padding:8px 16px;color:#343c30;border-radius:999px;line-height:1.25;text-align:center;font-size:12px;pointer-events:none;box-shadow:0 2px 8px #17201b14}
+#msg{position:fixed;bottom:calc(var(--edge) + 79px);left:50%;transform:translateX(-50%);padding:10px 15px;background:#fff4e6;color:#882b1a;font-size:13px;border-left:3px solid #ab4121;border-radius:5px;max-width:min(72vw,570px);text-align:center;pointer-events:none}
+#menu{position:fixed;left:var(--edge);top:calc(max(var(--edge),env(safe-area-inset-top)) + 82px);width:min(346px,100vw - var(--edge) * 2);padding:10px;max-height:calc(100dvh - 140px);overflow:auto}
+#menu button{width:100%;justify-content:start;font-size:15px;padding:9px 12px;text-align:left;border-radius:10px}
+#menu button:hover,#menu button[aria-current=true]{background:#b5ea6a23}
+#menu button[aria-current=true]{color:var(--olive)}#menu i{font-style:normal;min-width:30px;font-size:14px;opacity:.74}
+#menu p{font-size:12px;line-height:1.45;border-top:1px solid #fff3;padding:13px 10px 5px;margin:6px 0 0;color:#dae2d8}
+#load,#photo{position:fixed;inset:0;background:#141e19;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;text-align:center;z-index:4}
+#load{padding:22px}#load strong{font-size:21px;color:var(--olive)}#load div{max-width:460px}#load button,#photo button{font-size:15px;padding:12px 17px;border-radius:90px;color:#14201b;background:var(--olive)}
+#photo{background:#111813f7;padding:var(--edge)}#photo img{min-height:0;max-height:calc(100dvh - 150px);max-width:100%;object-fit:contain;border-radius:8px}
+#photo strong{font-weight:500;font-size:clamp(14px,1.5vw,19px)}
+#photo footer{display:flex;justify-content:center;align-items:center;gap:10px}
+#photo footer .browse{background:#ffffff22;color:white;padding:12px}
+#where{margin-left:12px;color:#d4e9cb;font-size:13px}
+@media(max-width:895px),(pointer:coarse){#keyhelp{display:none}.center-note{top:auto;bottom:calc(var(--edge) + 9px);font-size:11px;max-width:190px}}
+@media(max-width:720px){#jump{gap:9px;padding:9px 12px}.card{border-radius:15px}#num{height:35px;min-width:35px;font-size:18px;border-radius:10px}#jump strong{font-size:16px}#jump small{font-size:9px;letter-spacing:1px}#map{width:108px}#mapbtn small{display:none}#reference{padding:6px 10px 6px 6px;font-size:13px;gap:7px}#reference img{width:52px;height:38px;border-radius:10px}#reference svg{display:none}.center-note{bottom:calc(var(--edge) + 59px);right:var(--edge);left:auto;transform:none;width:max-content;max-width:174px;font-size:10px;line-height:1.3}#msg{bottom:calc(var(--edge) + 130px);width:max-content}#menu{top:calc(max(var(--edge),env(safe-area-inset-top)) + 70px)}#where{display:block;margin:5px 0 0;font-size:12px}}
+@media(max-width:480px){#map{width:78px}#mapbtn{padding:6px}#jump{max-width:calc(100% - 100px)}#stick{height:106px;width:106px}}
+@media(max-height:515px){#map{width:94px}#mapbtn small{display:none}#stick{width:92px;height:92px}#keyhelp{display:none}.center-note{display:none}#menu{max-height:calc(100dvh - 106px)}}
+#mode{position:fixed;display:flex;gap:3px;top:max(var(--edge),env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:5px;border-radius:40px;white-space:nowrap}
+#mode button{border-radius:38px;font-size:14px;padding:10px 17px;color:white}
+#mode button:hover{background:#ffffff22}
+#mode button[aria-pressed=true]{background:#eaf2e1;color:#222c20}
+.clean .top,.clean .bottom,.clean #mode,.clean #msg,.clean #menu{display:none}
+:root{--trans:#131d19d9}
+#map{width:128px}
+@media(max-width:800px){#mode{top:calc(max(var(--edge),env(safe-area-inset-top)) + 76px);left:var(--edge);transform:none}#mode button{font-size:12px;padding:9px 11px}#map{width:84px}}
+@media(max-height:510px) and (min-width:590px){#mode{top:var(--edge);left:56%;transform:translateX(-50%)}}
+#menu #man6{border:1px solid #ffffff67;border-radius:13px;padding:9px 12px;text-align:center;justify-content:center;color:#d0f7a1}
+@media(min-width:801px) and (max-width:960px){#mode{left:55%}}
+@media(max-width:420px){#mode{top:calc(max(var(--edge),env(safe-area-inset-top)) + 72px)}#menu{max-height:calc(100dvh - 110px)}}
+@media(max-height:510px) and (min-width:590px) and (max-width:700px){#mode{left:58%}#mode button{font-size:11px;padding:8px}}
+#mode button{font-size:13px;padding:10px 14px}
+#keyhelp{font-size:12px}
+@media(max-width:930px){#mode button{font-size:12px;padding:9px 10px}}
+@media(max-width:700px) and (max-height:510px){#mode{left:55%}#mode button{font-size:11px;padding:8px 7px}}
+@media(max-width:575px) and (max-height:510px){#mode{left:var(--edge);top:calc(var(--edge) + 74px);transform:none}}
+#variant{position:fixed;top:calc(var(--edge) + 58px);left:50%;transform:translateX(-50%);color:#dbf9ad;font-size:13px;padding:10px 16px}
+.clean #variant{display:none}
+@media(max-width:800px) and (min-height:511px){#variant{top:calc(var(--edge) + 132px);left:var(--edge);transform:none}}
+#tour{position:fixed;right:var(--edge);top:calc(max(var(--edge),env(safe-area-inset-top)) + 158px);min-width:148px;padding:11px 14px;font-size:14px;justify-content:center;gap:6px;color:#edfae2}
+#tour svg{width:16px;height:16px;fill:var(--olive);stroke:var(--olive)}
+#tour[aria-pressed=true]{background:#cbef9c;color:#1b291e}
+#tour[aria-pressed=true] svg{display:none}
+#tour[aria-pressed=true]::before{content:'';width:10px;height:10px;background:#233a28;border-radius:2px}
+.clean #tour{display:none}
+@media(max-width:800px),(max-height:510px){#tour{top:calc(max(var(--edge),env(safe-area-inset-top)) + 94px);min-width:95px;font-size:12px;padding:9px 10px}#mapbtn small{display:none}}
+@media(max-width:480px){#tour{top:calc(var(--edge) + 90px)}}
+@media(max-width:367px){#mode button{font-size:10px;padding:9px 7px}#tour{min-width:76px;padding:9px 7px}}
+@media(min-width:801px) and (max-width:1040px){#keyhelp{display:none}}
+#menu{z-index:3}#photo{z-index:8}
+@media(max-width:1090px) and (min-width:801px){#mode{left:57%}#mode button{font-size:12px;padding:9px}}
+@media(max-width:800px){#mode{left:var(--edge);top:calc(max(var(--edge),env(safe-area-inset-top)) + 75px);transform:none}#mode button{font-size:12px;padding:9px 10px}#tour{top:calc(var(--edge) + 126px)}#variant{top:calc(var(--edge) + 126px)}}
+@media(max-width:368px){#mode button{font-size:11px;padding:9px 7px}}
+@media(max-height:510px) and (min-width:610px){#mode{left:55%;transform:translateX(-50%);top:var(--edge)}#mode button{padding:8px 6px;font-size:11px}#tour{top:calc(var(--edge) + 112px)}#variant{top:calc(var(--edge) + 67px);left:55%;transform:translateX(-50%)}}
+@font-face{font-family:Display;src:url(../fonts/FixelDisplay-SemiBold.woff2);font-display:swap}
+a{color:inherit}a:focus-visible{outline:3px solid var(--olive);outline-offset:4px}
+#load{overflow:auto;background:linear-gradient(90deg,#0c140ff2,#111c15ad 37%,#11191124 81%),linear-gradient(0deg,#0b120fbf,transparent 27%,transparent 81%,#090f0b88),url(cover.webp) 60% center/cover no-repeat;display:grid;grid-template-rows:auto 1fr auto;justify-content:stretch;text-align:left;padding:max(30px,env(safe-area-inset-top)) 5.4vw max(28px,env(safe-area-inset-bottom));gap:28px}
+#load nav,#load footer,#actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#load nav,#load footer{justify-content:space-between;font-size:14px;color:#fff}
+#load nav a,#menu a{text-decoration:none;padding:9px 0;display:flex;align-items:center;gap:10px}
+#load nav a:hover,#menu a:hover{text-decoration:underline}
+#load nav a:last-child{padding:9px 16px;border:1px solid #fff8;border-radius:22px}
+#load footer a{color:#c6f688;text-underline-offset:4px}
+#load article{padding-block:24px}
+#load h1{font:normal clamp(54px,7.4vw,129px)/.98 Display,Arial,sans-serif;margin:20px 0 27px;letter-spacing:-.044em}
+#load small{color:#c7f698;font-size:13px;letter-spacing:.135em}
+#load p{max-width:435px;font:500 clamp(16px,1.37vw,21px)/1.48 Fix,Arial,sans-serif;margin:0 0 29px;text-wrap:pretty}
+#load #actions{max-width:unset;gap:12px}
+#load button{padding:16px 23px;font-size:16px;font-weight:600;min-height:54px;background:#a8de56}
+#load button:hover{background:#c2f882}
+#load #self{border:1px solid #fffc;background:#0c151580;color:white}
+#load #self:hover{background:#111f19}
+#load #state{font-size:14px;margin-top:14px;line-height:1.45;min-height:22px;color:#eef6e9}
+#load #state.waiting::before{content:"";display:inline-block;margin-right:9px;vertical-align:middle;width:8px;height:8px;background:#b5ea6a;border-radius:50%}
+#load #fallback{margin-top:14px}#menu a{color:#cbef9c;margin:5px 10px;font-size:14px}
+@media(max-width:650px){
+ #load{background-image:linear-gradient(0deg,#09100dfd 2%,#101713cf 52%,#11191244 83%,#08120bbf),url(cover.webp);background-position:62% center;padding: max(18px,env(safe-area-inset-top)) 6vw max(22px,env(safe-area-inset-bottom));gap:18px}
+ #load nav,#load footer{font-size:13px;gap:8px}#load nav svg{width:16px}#load nav a:last-child{padding:8px 12px}
+ #load h1{font-size:clamp(38px,11.3vw,62px);margin:14px 0 16px}#load article{align-self:end;padding:12px 0}
+ #load p{margin-bottom:18px;font-size:16px}#load small{font-size:11px}#load #state{margin-top:10px;font-size:13px}
+ #load button{width:100%;min-height:47px;padding:13px 17px;font-size:15px}
+ #load footer{display:grid}#load nav a{gap:6px}
+}
+@media(max-height:565px) and (min-width:580px){
+ #load{padding:10px 4vw;gap:8px}#load h1{font-size:clamp(34px,5vw,46px);margin:8px 0}#load h1 br{display:none}#load article{padding:0}#load p{font-size:15px;max-width:530px;margin-bottom:11px}#load button{padding:10px 18px;min-height:42px;width:auto}#load #state{margin-top:5px}#load footer{display:flex}#load small{font-size:11px}
+}
+</style>
+<script type="importmap">{"imports": {"three": "../3d/lib/three.module.min.js", "geometry": "../3d/lib/jsm/utils/BufferGeometryUtils.js", "gltf": "../3d/lib/jsm/loaders/GLTFLoader.js", "room": "../3d/lib/jsm/environments/RoomEnvironment.js"}}</script>
+</head><body>
+<div id="viewer" inert><main id="world"><canvas tabindex="0" id="view" aria-label="Прогулянка від першої особи. Рух клавішами W A S D або стрілками, огляд перетягуванням миші."></canvas></main>
+<header class="top"><button class="card" id="jump" aria-controls="menu" aria-expanded="false"><span id="num">01</span><span><small>Прогулянка · 3D</small><strong id="label">Каса</strong></span><svg viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></svg></button>
+<button class="card" id="mapbtn" aria-label="Вибрати зал"><canvas width="576" height="464" id="map"></canvas><small>Вибрати зал</small></button></header>
+<div id="mode" class="card"><button id="shot6">Каса</button><button id="season">Сезон</button><button id="shot7">Добірка</button><button id="shot0">Стелажі</button></div>
+<button id="variant" class="card" hidden>На повну довжину</button><button class="card" id="tour" aria-pressed="false" title="Пройти всі зали й повернутися до каси · T"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z"/></svg><span id="tourText">Автотур</span></button>
+<div class="bottom"><div class="card" id="stick" role="group" aria-label="Потягніть джойстик для руху"><b></b></div>
+<div class="card" id="keyhelp"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.1 M10 9h.1 M14 9h.1 M18 9h.1 M8 14h8"/></svg>W A S D · рух<span class="vline"></span><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>Тягніть для огляду<span class="vline"></span>H · сховати меню</div>
+<button class="card" id="reference"><img id="thumb" alt="">Фотоконцепт<svg viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></svg></button></div>
+<div id="msg" hidden role="status"></div>
+<nav class="card" id="menu" hidden><p>Автотур (T) стартує в тамбурі та закінчується біля каси. Будь-який рух вручну зупиняє тур. W A S D або джойстик для руху. Стрілки ← → повертають камеру. Мишею чи пальцем потягніть зображення для огляду. Натисніть R, щоб повернутися на старт залу.</p><p>Схема Яни від 15.12 · модель 17.12. У №1 на стіні навпроти каси є сезонна добірка. Рейл біля входу та речі на ньому показані для прикладу. Лівий зовнішній вхід у цій версії закритий. Його подальшу роль слід погодити. Викладка за схемами Яни, товар умовний. Манекени й краєвид умовні. Розстановка збережена, в тому числі перетини штанг. H приховує й повертає інтерфейс. Пороги Д6, №5–7 і №6–7 умовні. Демонтаж не погоджений. Проходи потребують обміру.</p><button id="man6">Сховати манекени</button><a href="../result/#model">← Результат проєкту</a><a href="../3d/">3D-модель зверху ↗</a></nav></div>
+<section id="photo" role="dialog" aria-modal="true" aria-label="Фотоконцепти v4 та v4.1" hidden><strong><span id="phname"></span><span id="where">Фотоконцепт v4 · фіксований ракурс</span></strong><img id="ph" alt=""><footer><button class="browse" id="prev" aria-label="Попередній зал">←</button><button id="back">Повернутися</button><button class="browse" id="next" aria-label="Наступний зал">→</button></footer></section>
+<section id="load" aria-label="Вибір прогулянки">
+<nav><a href="../result/#model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3l8-8m-8 8 8 8"/></svg>Результат проєкту</a><a href="../3d/">3D-модель</a></nav>
+<article><small>Київ &nbsp; / &nbsp; Антоновича, 122</small>
+<h1>Прогулянка<br> магазином</h1>
+<p>Від входу через сім залів і назад до каси. Оберіть автотур або огляньте простір у власному темпі.</p>
+<div id="actions"><button id="auto"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3.8L20 12 6 20.2Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Запустити автотур</button><button id="self">Гуляти самостійно</button></div>
+<div id="state" role="status" class="waiting">Завантаження 3D…</div><button id="fallback" hidden>Переглянути фотоконцепти</button>
+<noscript><a href="../result/#model">Переглянути кадри без 3D</a></noscript></article>
+<footer><span>Прохід №6–7 показано умовно.</span><a href="../result/#decisions">Неузгоджені місця ↗</a></footer>
+</section>
+<script>
+const $=id=>document.getElementById(id), photos=["../result/media/v41/03.webp", "../result/media/v41/02.webp", "../result/media/v4/10.webp", "../result/media/v4/11.webp", "../result/media/v4/12.webp", "../result/media/v4/04.webp", "../result/media/v4/06.webp", "../result/media/v4/08.webp", "../result/media/v4/07.webp", "../result/media/v4/05.webp", "../result/media/v4/09.webp", "../result/media/v4/13.webp"], names=['Тамбур','Каса','Рюкзаки','Кемпінг','Скелі й гори','Взуття','Одяг','Примірочні'];
+let current=1,shown=1,shot6=6;
+const galleryIndex=[[0,0,0],[1,10,11],[2,2,2],[3,3,3],[4,4,4],[5,9,9],[6,8,6],[7,7,7]];
+const roomPic=[0,1,2,3,4,5,6,7,6,5,1,1],picId=['03','02','10','11','12','04','06','08','07','05','09','13'];
+function photoIndex(){return current===1&&shot6===8?0:galleryIndex[current][[6,7,0].indexOf(shot6)]}
+const sequence=[0,1,10,11,2,3,4,5,9,6,8,7];
+function scrollGallery(step){displayPhoto(sequence[(sequence.indexOf(shown)+step+12)%12])}
+function displayPhoto(i){shown=i;const num=roomPic[i];$('photo').hidden=false;$('phname').textContent=(i===0?'№1 · Погляд на вхід':(num?'№'+num+' · ':'')+names[num])+' / '+picId[i];$('where').textContent='Фотоконцепт '+(i<2?'v4.1':'v4')+' · фіксований ракурс';$('ph').src=photos[i];$('ph').alt=names[num];$('back').focus()}
+function closePhoto(){$('photo').hidden=true;($('load').hidden?$('reference'):$('fallback')).focus({preventScroll:true})}
+$('reference').onclick=$('fallback').onclick=()=>displayPhoto(photoIndex());$('prev').onclick=()=>scrollGallery(-1);$('next').onclick=()=>scrollGallery(1);$('back').onclick=closePhoto;
+addEventListener('keydown',e=>{if(!$('photo').hidden){if(e.key==='Escape')closePhoto();if(e.key==='ArrowLeft')scrollGallery(-1);if(e.key==='ArrowRight')scrollGallery(1);e.stopImmediatePropagation()}});
+const params=new URLSearchParams(location.search);
+let launch=null,pending=params.get('tour')==='1'?'tour':params.get('view')==='season'?'season':'';
+function choose(mode){
+ pending=mode;
+ if(!launch){$('state').textContent=(mode==='tour'?'Автотур почнеться':'Прогулянка відкриється')+' після завантаження 3D…';return}
+ $('load').hidden=true;$('viewer').inert=false;launch(mode)
+}
+$('auto').onclick=()=>choose('tour');$('self').onclick=()=>choose('free');
+addEventListener('keydown',e=>{if(!$('load').hidden&&$('photo').hidden)e.stopImmediatePropagation()},true);
+function sceneLoaded(fn){
+ clearTimeout(loading);launch=fn;$('actions').hidden=false;$('fallback').hidden=true;$('state').className='';
+ $('state').textContent='Автотур можна зупинити в будь-якому залі.';
+ if(pending&&$('photo').hidden)choose(pending)
+}
+function non3D(){
+ if(launch)return;
+ $('state').textContent='Не вдалося завантажити 3D. Перевірте з’єднання або відкрийте сторінку в браузері з WebGL 2.';
+ $('state').className='';$('actions').hidden=true;$('fallback').hidden=false;
+}
+const loading=setTimeout(()=>{if(!launch){$('state').textContent='3D ще завантажується. Поки можна переглянути фотоконцепти.';$('fallback').hidden=false}},25000);
+</script>
+<script type="module" src="./tour.js?v=c06981dc" onerror="non3D()"></script>
+<!-- The MIT License
+
+Copyright © 2010-2024 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ -->
+</body></html>
