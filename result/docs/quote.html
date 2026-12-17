@@ -1,0 +1,52 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Розрахунок настінної системи · Антоновича, 122</title>
+<style>
+@font-face{font-family:F;src:url(../media/FixelText-Regular.woff2)}@font-face{font-family:F;src:url(../media/FixelText-SemiBold.woff2);font-weight:600}
+*{box-sizing:border-box}body{background:#f5f5f0;margin:0;color:#181b17;font:17px/1.42 F,Arial}
+main{width:min(100%,960px);margin:auto;background:white;padding:clamp(18px,5vw,52px)}
+a{color:#2e543b;text-underline-offset:4px}header{display:flex;justify-content:space-between;font-size:15px;gap:10px}h1{font-size:clamp(31px,5vw,50px);line-height:1.02;letter-spacing:-.04em;margin:36px 0 14px}p{color:#4a544d}
+.controls,footer{display:flex;gap:16px;align-items:end;flex-wrap:wrap;margin:22px 0}label{display:grid;gap:5px;flex:1;font-size:15px}input,button,select{font:600 16px F;border-radius:3px;min-height:46px;padding:10px;border:1px solid #b2b7ab;background:white;color:inherit;cursor:pointer}button{background:#1e261c;color:white}button:disabled{opacity:.5}
+input{width:100%;min-width:135px}input:invalid{border-color:#a51925}#total{display:grid;gap:5px;background:#e5f1d8;padding:16px 20px}#total b{font-size:24px}table{width:100%;border-collapse:collapse;margin:16px auto}th,td{font-size:16px;text-align:left;padding:9px 6px;border-bottom:1px solid #dee2d8;font-variant-numeric:tabular-nums}tr.stop{color:#9f1326;background:#fff4f3}th:nth-child(3),th:last-child,td:last-child,td:nth-child(3){text-align:right;white-space:nowrap}td:nth-child(4),th:nth-child(4){text-align:center}footer{align-items:center}#csv{background:#90c93f;color:#141414;border:0}
+@media(max-width:540px){body{font-size:16px}tr>*:nth-child(2){max-width:110px}td,th{font-size:13px;padding:8px 2px}button{font-size:15px}header{font-size:13px}}
+@media print{body{font:13px F}main{padding:0}input,select{padding:1px;border:none;appearance:none;min-height:0}button,a,footer{display:none}h1{font-size:28px;margin:14px 0}td,th{font-size:13px;padding:4px}.controls{margin:5px 0}#total{padding:6px 0}#total b{font-size:17px}}
+</style>
+<main><header><a href="../index.html#workshop">← До обладнання</a><span>Антоновича, 122 &nbsp; / &nbsp; ОБ-06 · 17.12</span></header>
+<h1>Вартість настінної системи</h1>
+<p>15 ділянок за Р-01, разом 31,15 пог. м. Ціни без ПДВ. Виберіть орієнтир або введіть ставку цеху. Вироби ОБ-05, доукомплектування та ремонт рахують окремо.</p>
+<div class="controls">
+<label>Орієнтир за концепцією<select id="system"><option value="3300">А · 3 300–3 900</option><option value="4200" selected>Б · 4 200–5 200</option><option value="8000">В · 8 000–10 500</option><option value="custom">Своя ставка</option></select></label>
+<label>Ставка, грн/м<input id="rate" type="number" inputmode="decimal" min="0.01" max="999999" required value="4200" step="0.01"></label><button id="high">Верхня межа</button>
+</div>
+<div id="total" role="status"></div>
+<table><thead><tr><th>Код</th><th>Місце</th><th>м</th><th>П-01</th><th>грн</th></tr></thead><tbody><tr class="" data-l="4025" data-f=""><td>5A</td><td>Взуття · довге плече</td><td>4,025</td><td>—</td><td></td></tr><tr class="" data-l="1235" data-f=""><td>5B</td><td>Взуття · поворот</td><td>1,235</td><td>—</td><td></td></tr><tr class="" data-l="3500" data-f=""><td>5C</td><td>Шкарпетки · стіна</td><td>3,500</td><td>—</td><td></td></tr><tr class="stop" data-l="800" data-f="E"><td>5D</td><td>Біля колони</td><td>0,800</td><td>E</td><td></td></tr><tr class="stop" data-l="500" data-f="B"><td>5E</td><td>До залу №1</td><td>0,500</td><td>B</td><td></td></tr><tr class="" data-l="5000" data-f=""><td>6A</td><td>Ліва стіна</td><td>5,000</td><td>—</td><td></td></tr><tr class="" data-l="2920" data-f=""><td>6B</td><td>Права стіна</td><td>2,920</td><td>—</td><td></td></tr><tr class="stop" data-l="1750" data-f="A"><td>6C</td><td>Біля мапи</td><td>1,750</td><td>A</td><td></td></tr><tr class="stop" data-l="2800" data-f="C"><td>6D</td><td>Виступ · ліворуч</td><td>2,800</td><td>C</td><td></td></tr><tr class="stop" data-l="1400" data-f="C"><td>6E</td><td>Виступ · полиці</td><td>1,400</td><td>C</td><td></td></tr><tr class="stop" data-l="1400" data-f="C"><td>6F</td><td>Виступ · рейл</td><td>1,400</td><td>C</td><td></td></tr><tr class="" data-l="2700" data-f=""><td>7A</td><td>Ліва стіна</td><td>2,700</td><td>—</td><td></td></tr><tr class="" data-l="700" data-f=""><td>7B</td><td>Ліворуч · коротка</td><td>0,700</td><td>—</td><td></td></tr><tr class="stop" data-l="1420" data-f="H"><td>7C</td><td>Біля дзеркала</td><td>1,420</td><td>H</td><td></td></tr><tr class="stop" data-l="1000" data-f="D"><td>7D</td><td>До взуття</td><td>1,000</td><td>D</td><td></td></tr></tbody></table>
+<p>Червоним позначено 11,07 м із відкритими питаннями. Сума за них уже входить до підсумку. <a href="review.pdf" target="_blank" rel="noopener">Перевірити A–H</a></p>
+<p>Це попередня оцінка за ставками системи v1, с. 1. Перед виготовленням потрібно затвердити зразок, прив’язки й контрольні розміри. Зміни ставки діють у цьому вікні.</p>
+<footer><button id="csv">Зберегти CSV</button><button id="print">Друк / PDF</button><a href="spec.pdf#page=6" target="_blank" rel="noopener">Завдання цеху ↗</a></footer></main>
+<script>
+const $=s=>document.getElementById(s),fmt=x=>x.toLocaleString('uk-UA',{maximumFractionDigits:2}),rows=Array.from(document.querySelectorAll('tbody tr'));
+const box=$('system'),rate=$('rate'),high=$('high'),upper={3300:3900,4200:5200,8000:10500};
+let result=0,hold=0;
+function update(){
+  const valid=rate.validity.valid;let total=0,part=0;
+  for(let r of rows){
+   let cents=Math.round(Number(r.dataset.l)*Number(rate.value)/10);
+   r.cells[4].textContent=valid?fmt(cents/100):'—';
+   total+=cents;if(r.dataset.f)part+=cents
+  }
+  result=total/100;hold=part/100;
+  $('total').innerHTML=valid?'<b>Разом '+fmt(result)+' грн</b><span>З них за спірними ділянками '+fmt(hold)+' грн</span>':'Вкажіть коректну ставку більше нуля.';
+  $('csv').disabled=$('print').disabled=!valid;
+  high.disabled=box.value==='custom';high.textContent=rate.value===box.value||high.disabled?'Верхня межа':'Нижня межа';
+}
+box.onchange=()=>{if(box.value!=='custom')rate.value=box.value;else rate.focus();update()};
+rate.oninput=()=>{box.value='custom';update()};
+high.onclick=()=>{rate.value=rate.value===box.value?upper[box.value]:box.value;update()};
+$('print').onclick=()=>window.print();
+$('csv').onclick=()=>{
+const num=x=>String(x).replace('.',',');
+let list=['Код;Місце;Довжина м;Позначка П-01;Ставка грн за м;Вартість грн без ПДВ'];
+for(let r of rows)list.push([r.cells[0].textContent,r.cells[1].textContent,num(+r.dataset.l/1000),r.dataset.f,num(+rate.value),num(Math.round(+r.dataset.l*Number(rate.value)/10)/100)].join(';'));
+list.push('Разом;;31,15;;;'+num(result),'З них потребують погодження;;11,07;;;'+num(hold));
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+list.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='R01-quote.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};update();
+</script></html>
