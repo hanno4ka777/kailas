@@ -33,17 +33,50 @@ input[type=range]{accent-color:var(--g);width:120px}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--g);outline-offset:2px}
 @media (max-width:640px){.title span{display:none}.bar{bottom:8px}.badge{bottom:120px}input[type=range]{width:80px}button{padding:8px 9px}}
+
+.top{z-index:2;align-items:flex-start;gap:8px}
+.top .title{margin-right:auto}
+#load{top:82px;bottom:0}
+#gallery{position:fixed;inset:0;background:#181918;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:10px;padding:84px 12px max(12px,env(safe-area-inset-bottom))}
+#gallery a{min-height:0;display:block;touch-action:pan-y pinch-zoom}
+#photo{display:block;object-fit:contain;width:100%;height:100%;color:white}
+#gallery footer{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center}
+#gallery footer button{background:#353635;font-size:24px;line-height:1;width:44px;padding:6px}
+#gallery footer button:hover{background:#505150}
+#caption{min-width:230px;font-weight:600}
+#caption small{display:block;color:#bebfbc;font-size:12px;font-weight:500;margin-top:3px}
+#thumbs{display:flex;gap:8px;justify-content:center}
+#thumbs button{padding:2px;min-height:0;width:min(94px,17vw);border-radius:6px}
+#thumbs img{display:block;width:100%;border-radius:4px}
+#thumbs button[aria-pressed=false]{opacity:.64}
+#thumbs button:hover{opacity:1}
+@media(max-width:940px){.title span{display:none}}
+@media(max-width:540px){
+ .top{left:8px;right:8px;top:8px;align-items:center}
+ .top .title{padding:9px}
+ #versions{position:absolute;top:54px;right:0}
+ #gallery{padding:66px 6px 12px}
+ #gallery footer{gap:4px}
+ #caption{min-width:0;width:210px}
+}
+@media(max-height:550px){#thumbs,.title span{display:none}#gallery{padding:58px 4px 4px;gap:2px}.top{top:4px}}
 </style>
 </head>
 <body>
-<canvas id="c" aria-label="3D-модель першого поверху"></canvas>
+
 <div class="p top">
   <div class="title"><a href="../#3d">← На сайт</a><span>Модель за обмірами 09.12 · розстановка за схемою Яни 15.12 — 17.12 · до заміру</span></div>
-  <div class="seg" role="group" aria-label="Стан">
+  <div class="seg" role="group" aria-label="Перегляд">
+    <button id="modelBtn" aria-pressed="true">3D-модель</button>
+    <button id="photosBtn" aria-pressed="false">Фото</button>
+  </div>
+  <div class="seg" id="versions" role="group" aria-label="Стан">
     <button data-v="asis" aria-pressed="false">Як є</button>
     <button data-v="new" aria-pressed="true">Як буде</button>
   </div>
 </div>
+<div id="model">
+<canvas id="c" aria-label="3D-модель першого поверху"></canvas>
 <div class="p bar">
   <div class="p rooms" style="position:static;background:none;padding:0" id="rooms" role="group" aria-label="Зали"></div>
   <label for="cut">Висота стін <input id="cut" type="range" min="0.6" max="3.1" step="0.05" value="2.0"></label>
@@ -51,59 +84,91 @@ input[type=range]{accent-color:var(--g);width:120px}
 <div class="badge">Орієнтир, не план</div>
 <div class="legend" id="lg"></div>
 <div id="load">Завантажую 3D…</div>
+</div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/jsm/"}}</script>
-<script type="module">
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-const cv=document.getElementById('c');
-const r=new THREE.WebGLRenderer({canvas:cv,antialias:true});
-r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;r.localClippingEnabled=true;
-const sc=new THREE.Scene();sc.background=new THREE.Color('#EDEDEA');
-const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
-sc.add(new THREE.HemisphereLight(0xffffff,0x666666,0.6));
-const sun=new THREE.DirectionalLight(0xffffff,0.8);sun.position.set(5,12,4);sc.add(sun);
-const cam=new THREE.PerspectiveCamera(50,1,0.05,200);
-const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.screenSpacePanning=true;
-ctl.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};
-const clip=new THREE.Plane(new THREE.Vector3(0,-1,0),2.0);
-// мм плану → метри сцени: (x, висота, y)
-const P=(x,y,h=0)=>new THREE.Vector3(x/1000,h,y/1000);
-const ROOMS=[
- {n:'Увесь поверх'},
- {n:'Тамбур',c:[3500,5500],t:[3000,2500]},
- {n:'№1',c:[4200,700],t:[600,4700]},
- {n:'№2',c:[8800,3300],t:[6600,1000]},
- {n:'№3',c:[8900,8000],t:[6500,4500]},
- {n:'№4',c:[4000,-1200],t:[500,-3500]},
- {n:'№5',c:[-1000,2300],t:[-3000,-4500]},
- {n:'№6',c:[-1200,8000],t:[-7500,3500]},
- {n:'№7',c:[-5000,2300],t:[-7000,-3600]}
+<section id="gallery" hidden aria-label="Фотоконцепти за моделлю «Як буде»">
+  <a id="original" target="_blank" rel="noopener" aria-label="Відкрити кадр у повному розмірі"><img id="photo" alt=""></a>
+  <footer>
+    <button id="prev" aria-label="Попереднє фото">‹</button>
+    <div id="caption" aria-live="polite"><span></span><small>Фотоконцепт · Як буде · 17.12</small></div>
+    <button id="next" aria-label="Наступне фото">›</button>
+  </footer>
+  <div id="thumbs" role="group" aria-label="Ракурси"></div>
+</section>
+<script>
+const gallery = document.getElementById('gallery');
+const model = document.getElementById('model');
+const versions = document.getElementById('versions');
+const photosBtn = document.getElementById('photosBtn');
+const modelBtn = document.getElementById('modelBtn');
+const thumbs = document.getElementById('thumbs');
+const photo = document.getElementById('photo');
+const shots = [
+  ['01', '№1 · Вхід і каса'],
+  ['05', '№5 · Взуттєвий стенд'],
+  ['08', '№5 · Взуття зблизька'],
+  ['06', '№6 · Зал одягу'],
+  ['07', '№7 · Примірочні']
 ];
-const bx=document.getElementById('rooms');let cur=0;
-ROOMS.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o.n;b.setAttribute('aria-pressed',i==0);b.onclick=()=>go(i);bx.appendChild(b)});
-const cut=document.getElementById('cut');
-function setCut(v){clip.constant=+v;cut.value=v}
-cut.oninput=e=>clip.constant=+e.target.value;
-function go(i){cur=i;[...bx.children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
- const o=ROOMS[i];
- if(!o.c){cam.position.set(3,16,14);ctl.target.set(0.7,0,1.5);setCut(2.0);cam.fov=45}
- else{cam.position.copy(P(o.c[0],o.c[1],1.6));ctl.target.copy(P(o.t[0],o.t[1],1.3));setCut(3.1);cam.fov=70}
- cam.updateProjectionMatrix();ctl.update()}
-const ld=new GLTFLoader();const dr=new DRACOLoader();dr.setDecoderPath('./lib/jsm/libs/draco/gltf/');ld.setDRACOLoader(dr);
-const M={};let shown=null;
-function prep(g){g.traverse(m=>{if(m.isMesh){const a=Array.isArray(m.material)?m.material:[m.material];a.forEach(x=>{x.clippingPlanes=[clip];x.side=THREE.DoubleSide;if(x.name==='demolish_green'){x.opacity=.4;x.depthWrite=false}if(x.name==='existing_ghost'){x.transparent=true;x.opacity=.42;x.depthWrite=false}if(x.name==='glass'){x.depthWrite=false}})}});return g}
-async function load(k){if(!M[k]){const g=await ld.loadAsync(k+'.glb');M[k]=prep(g.scene)}return M[k]}
-const LG={asis:'<i style="background:#90C93F"></i>Зелене напівпрозоре — стіни під демонтаж<br><i style="background:#B050E0"></i>Фіолетове — світильники, які міняємо',new:'<i style="background:#E3D5B0"></i>Обладнання — найпростіша конструкція: плити, полиці, рейли, без гір · товар умовний<br>Розстановка за схемою Яни 15.12 поверх v8.2: каса А біля лівої стіни №1, вхід відкритий, фасад тамбура скляний<br>Низ виступу в №6 ще не вирішено · розмірів від замовника ще немає — орієнтир, не план'};
-async function show(k){document.getElementById('lg').innerHTML=LG[k];document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
- const g=await load(k);if(shown)sc.remove(shown);sc.add(g);shown=g;document.getElementById('load').hidden=true}
-document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
-function size(){const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
-addEventListener('resize',size);size();go(0);
-show('new').then(()=>load('asis')).catch(e=>{document.getElementById('load').textContent='Не вдалося завантажити 3D. Оновіть сторінку.';console.error(e)});
-r.setAnimationLoop(()=>{ctl.update();r.render(sc,cam)});
+let selected = 0;
+function displayShot(index) {
+  selected = (index + shots.length) % shots.length;
+  const [id, name] = shots[selected];
+  photo.src = './photos/' + id + '.webp';
+  photo.alt = name;
+  document.getElementById('original').href = photo.src;
+  document.querySelector('#caption span').textContent = (selected + 1) + ' / ' + shots.length + ' · ' + name;
+  Array.from(thumbs.children).forEach((button, i) => button.setAttribute('aria-pressed', i === selected));
+}
+function initPhotos() {
+  shots.forEach(([id, name], i) => {
+    const button = document.createElement('button');
+    const preview = new Image();
+    preview.src = './photos/' + id + '.webp';
+    preview.alt = name;
+    button.title = name;
+    button.append(preview);
+    button.onclick = () => displayShot(i);
+    thumbs.append(button);
+  });
+  displayShot(0);
+}
+document.getElementById('prev').onclick = () => displayShot(selected - 1);
+document.getElementById('next').onclick = () => displayShot(selected + 1);
+document.addEventListener('keydown', event => {
+  if (gallery.hidden || event.altKey || event.metaKey || event.ctrlKey) return;
+  if (event.key === 'ArrowLeft') displayShot(selected - 1);
+  if (event.key === 'ArrowRight') displayShot(selected + 1);
+  if (event.key === 'Escape') modelBtn.click();
+});
+let startX;
+photo.addEventListener('touchstart', e => { startX = e.touches.length === 1 ? e.touches[0].clientX : null; });
+photo.addEventListener('touchend', e => {
+  if (startX === null) return;
+  const delta = e.changedTouches[0].clientX - startX;
+  if (Math.abs(delta) > 50) displayShot(selected + (delta < 0 ? 1 : -1));
+  startX = null;
+});
+let viewerStarted = false;
+function switchMode() {
+  const photos = location.hash === '#photos';
+  gallery.hidden = !photos;
+  model.hidden = versions.hidden = photos;
+  photosBtn.setAttribute('aria-pressed', photos);
+  modelBtn.setAttribute('aria-pressed', !photos);
+  if (photos && !thumbs.childElementCount) initPhotos();
+  if (!photos && !viewerStarted) {
+    viewerStarted = true;
+    import('./model.js').catch(error => {
+      document.getElementById('load').textContent = '3D недоступне. Можна переглянути фото.';
+      console.error(error);
+    });
+  }
+}
+photosBtn.onclick = () => { location.hash = 'photos'; };
+modelBtn.onclick = () => { location.hash = 'model'; };
+addEventListener('hashchange', switchMode);
+switchMode();
 </script>
 </body>
 </html>
